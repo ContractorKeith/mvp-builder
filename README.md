@@ -36,38 +36,39 @@ cd my-project
 ## Quickstart
 
 **With a planning handoff:**
-1. Copy `PRD.md`, `STACK.md`, `TASKS.md`, `CONTEXT.md` from `project-planner/outputs/` into this repo root
-2. Open in your AI coding tool
-3. Say `/init`
+1. Copy the files from `templates/new-project/` into the root of this repo.
+2. Fill them out with your project's details.
+3. Open in your AI coding tool.
+4. Say `/init`
 
-> **Note:** project-planner names the context file based on your tool (`CLAUDE.md`, `AGENTS.md`, etc.).
-> Rename it to `CONTEXT.md` before dropping it in — this avoids overwriting the orchestrator.
+> **Note:** The `CONTEXT.md` file in the template is a placeholder. You may still want to bring over context from a `project-planner` run.
 
 **Without a handoff:**
-1. Open in your AI coding tool
-2. Say `/init` or describe what you want to build
-3. The AI runs a quick inline planning pass, then builds
+1. Open in your AI coding tool.
+2. Say `/init` or describe what you want to build.
+3. The AI runs a quick inline planning pass, then builds.
 
 ---
 
 ## What the AI does
 
-1. Reads your plan files
-2. Works through `TASKS.md` sprint 1, one task at a time
-3. After each task: tells you what was built, what to verify, marks it done
-4. Saves progress to `outputs/SESSION.md` so any session can pick up mid-sprint
+1. Reads your plan files.
+2. Works through `TASKS.md` sprint 1, one task at a time.
+3. After each task: tells you what was built, what to verify, and marks it done.
+4. Saves progress to `outputs/SESSION.md` so any session can pick up mid-sprint.
 
 ---
 
 ## How to use
 
-The orchestrator file is `CLAUDE.md`. Each AI tool reads it automatically:
+The core logic is stored in `skills/orchestrator.md`. But you don't need to do anything manually because we provide proxy files out of the box for the most common tools. Each AI tool will read its respective proxy file automatically:
 
 | Tool | Setup |
 |---|---|
 | Claude Code | Works out of the box — reads `CLAUDE.md` automatically |
-| OpenAI Codex | Copy or rename `CLAUDE.md` to `AGENTS.md` |
-| Gemini CLI | Copy or rename `CLAUDE.md` to `GEMINI.md` |
+| OpenAI Codex | Works out of the box — reads `AGENTS.md` automatically |
+| Gemini CLI | Works out of the box — reads `GEMINI.md` automatically |
+| Cursor / Windsurf | Works out of the box — governed by `.cursorrules` / `.windsurfrules` |
 
 ---
 
@@ -75,28 +76,43 @@ The orchestrator file is `CLAUDE.md`. Each AI tool reads it automatically:
 
 ```
 mvp-builder/
-├── CLAUDE.md              ← orchestrator
+├── .cursorrules              ← IDE instructions for Cursor
+├── .windsurfrules            ← IDE instructions for Windsurf
+├── CLAUDE.md                 ← proxy to orchestrator
+├── GEMINI.md                 ← proxy to orchestrator
+├── AGENTS.md                 ← proxy to orchestrator
 ├── README.md
 ├── LICENSE
 ├── CONTRIBUTING.md
 │
+├── templates/
+│   └── new-project/          ← clean handoff files for a new project
+│       ├── PRD.md
+│       ├── STACK.md
+│       ├── TASKS.md
+│       └── CONTEXT.md
+│
 ├── skills/
-│   ├── skill-creator.md   ← create new skills mid-session
-│   ├── task-breakdown.md  ← break large tasks into steps
-│   ├── code-reviewer.md   ← review code against PRD + stack
-│   ├── progress-tracker.md← update SESSION.md + TASKS.md
-│   └── inline-planning.md ← quick plan when no handoff exists
+│   ├── orchestrator.md        ← core orchestrator logic
+│   ├── skill-creator.md       ← create new skills mid-session
+│   ├── pre-build-checklist.md ← pre-task readiness check (community)
+│   ├── task-breakdown.md      ← break large tasks into steps
+│   ├── code-reviewer.md       ← review code against PRD + stack
+│   ├── progress-tracker.md    ← update SESSION.md + TASKS.md
+│   ├── spec-audit.md          ← post-sprint audit against PRD (community)
+│   ├── remediation.md         ← batch feedback into planned fixes (community)
+│   └── inline-planning.md     ← quick plan when no handoff exists
 │
 ├── examples/
-│   └── quickquote/        ← sample handoff + session state
+│   └── quickquote/           ← sample handoff + session state
 │       ├── PRD.md
 │       ├── STACK.md
 │       ├── TASKS.md
 │       ├── CONTEXT.md
 │       └── SESSION.md
 │
-└── outputs/               ← session state, generated artifacts
-    └── SESSION.md         ← written each session, read on init
+└── outputs/                  ← session state, generated artifacts
+    └── SESSION.md            ← written each session, read on init
 ```
 
 ---
