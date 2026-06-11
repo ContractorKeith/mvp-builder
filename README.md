@@ -3,7 +3,8 @@
 A build-mode repo. Drop in a planning handoff and start shipping.
 
 Open it in Claude Code, Codex, or Gemini CLI. Drop your `project-planner/outputs/`
-files into the root. Say `/init`. The AI reads the plan and starts building.
+files into the root. Run `/build` (Claude Code) or just say "read the plan and
+start building." The AI reads the plan and starts building.
 
 ---
 
@@ -39,14 +40,17 @@ cd my-project
 1. Copy the files from `templates/new-project/` into the root of this repo.
 2. Fill them out with your project's details.
 3. Open in your AI coding tool.
-4. Say `/init`
+4. Run `/build` (Claude Code) or tell it to read the plan and start.
 
 > **Note:** The `CONTEXT.md` file in the template is a placeholder. You may still want to bring over context from a `project-planner` run.
 
 **Without a handoff:**
 1. Open in your AI coding tool.
-2. Say `/init` or describe what you want to build.
+2. Run `/build` or describe what you want to build.
 3. The AI runs a quick inline planning pass, then builds.
+
+> Heads up: don't use `/init` in Claude Code — that's a built-in command that
+> generates a CLAUDE.md, not the build entry point.
 
 ---
 
@@ -56,6 +60,8 @@ cd my-project
 2. Works through `TASKS.md` sprint 1, one task at a time.
 3. After each task: tells you what was built, what to verify, and marks it done.
 4. Saves progress to `outputs/SESSION.md` so any session can pick up mid-sprint.
+5. At the end of the sprint: runs a fresh-eyes spec audit against the PRD before
+   calling it done.
 
 ---
 
@@ -65,10 +71,11 @@ The core logic is stored in `skills/orchestrator.md`. But you don't need to do a
 
 | Tool | Setup |
 |---|---|
-| Claude Code | Works out of the box — reads `CLAUDE.md` automatically |
+| Claude Code | Works out of the box — reads `CLAUDE.md` automatically, plus a `/build` command |
 | OpenAI Codex | Works out of the box — reads `AGENTS.md` automatically |
 | Gemini CLI | Works out of the box — reads `GEMINI.md` automatically |
-| Cursor / Windsurf | Works out of the box — governed by `.cursorrules` / `.windsurfrules` |
+| Cursor | Works out of the box — `.cursor/rules/` (legacy `.cursorrules` also included) |
+| Windsurf | Works out of the box — `.windsurf/rules/` (legacy `.windsurfrules` also included) |
 
 ---
 
@@ -76,8 +83,9 @@ The core logic is stored in `skills/orchestrator.md`. But you don't need to do a
 
 ```
 mvp-builder/
-├── .cursorrules              ← IDE instructions for Cursor
-├── .windsurfrules            ← IDE instructions for Windsurf
+├── .claude/commands/build.md ← /build command for Claude Code
+├── .cursor/rules/            ← IDE instructions for Cursor (+ legacy .cursorrules)
+├── .windsurf/rules/          ← IDE instructions for Windsurf (+ legacy .windsurfrules)
 ├── CLAUDE.md                 ← proxy to orchestrator
 ├── GEMINI.md                 ← proxy to orchestrator
 ├── AGENTS.md                 ← proxy to orchestrator
@@ -94,11 +102,14 @@ mvp-builder/
 │
 ├── skills/
 │   ├── orchestrator.md       ← core orchestrator logic
-│   ├── skill-creator.md      ← create new skills mid-session
+│   ├── pre-build-checklist.md← pre-task check: spec, done-state, dependencies
 │   ├── task-breakdown.md     ← break large tasks into steps
 │   ├── code-reviewer.md      ← review code against PRD + stack
+│   ├── spec-audit.md         ← fresh-eyes audit of the build against the PRD
+│   ├── remediation.md        ← batch accumulated feedback into one fix pass
 │   ├── progress-tracker.md   ← update SESSION.md + TASKS.md
-│   └── inline-planning.md    ← quick plan when no handoff exists
+│   ├── inline-planning.md    ← quick plan when no handoff exists
+│   └── skill-creator.md      ← create new skills mid-session
 │
 ├── examples/
 │   └── quickquote/           ← sample handoff + session state

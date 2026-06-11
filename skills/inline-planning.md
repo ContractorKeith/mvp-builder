@@ -65,7 +65,9 @@ Create these files before starting the build loop:
 - [item]
 ```
 
-**STACK.md** (minimal version):
+**STACK.md** (minimal version — if you can search the web, verify versions and
+that suggested libraries are still maintained before writing them down; don't
+recommend from memory alone):
 ```markdown
 # Stack
 

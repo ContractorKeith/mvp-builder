@@ -41,7 +41,10 @@ quick inline planning pass using `skills/inline-planning.md`.
 
 ## Init Sequence
 
-When the user opens this repo or says `/init`:
+When the user opens this repo, runs `/build`, or drops in a planning handoff:
+
+> Note: do NOT rely on `/init` as the entry point — in Claude Code, `/init` is a
+> built-in command that generates a CLAUDE.md and will not reach the orchestrator.
 
 1. Check for `outputs/SESSION.md`. If it exists, read it and ask:
    **"I see an existing session for [project name]. Pick up where we left off, or start fresh?"**
@@ -59,15 +62,26 @@ When the user opens this repo or says `/init`:
 
 For each task in `TASKS.md`:
 
-1. State what you're about to do in one sentence.
-2. Do it.
-3. Tell the user what was done and what to verify.
-4. Mark the task done in `TASKS.md` (`- [x]`).
-5. Update `outputs/SESSION.md`.
-6. Ask: **"Ready for the next task?"**
+1. Run `skills/pre-build-checklist.md` — confirm spec, done-state, dependencies,
+   and ambiguity before writing anything.
+2. State what you're about to do in one sentence.
+3. Do it.
+4. Review significant code with `skills/code-reviewer.md` before calling it done.
+5. Tell the user what was done and what to verify.
+6. Mark the task done in `TASKS.md` (`- [x]`).
+7. Update `outputs/SESSION.md`.
+8. Ask: **"Ready for the next task?"**
 
 Do not batch multiple tasks without user confirmation between them unless they asked
 you to run through a set autonomously.
+
+If your tool has a native question UI (e.g. Claude Code's multiple-choice question
+prompt), use it for confirmations like "Ready for the next task?" or scope decisions
+with a small set of clear options — but always leave room for a free-text answer.
+
+**End of sprint:** before telling the user the sprint is done, run
+`skills/spec-audit.md` — a fresh-eyes audit of what was built against the PRD.
+A sprint isn't done until it passes audit.
 
 ---
 
@@ -79,8 +93,11 @@ Read a skill file before invoking it.
 
 | Skill | When to use |
 |---|---|
+| `skills/pre-build-checklist.md` | Before starting every task — spec, done-state, dependencies |
 | `skills/task-breakdown.md` | When a task is too big — break it into steps |
 | `skills/code-reviewer.md` | After generating any significant block of code |
+| `skills/spec-audit.md` | End of sprint — fresh-eyes audit of the build against the PRD |
+| `skills/remediation.md` | When feedback has piled up — collect, classify, fix as one batch |
 | `skills/progress-tracker.md` | To update SESSION.md and TASKS.md |
 | `skills/inline-planning.md` | When there's no handoff and user wants to plan briefly |
 | `skills/skill-creator.md` | When a new capability is needed mid-session |
@@ -94,6 +111,18 @@ independent modules simultaneously. Otherwise work sequentially.
 
 The user may say "run these tasks in parallel" — honor that.
 Fall back to single-agent if subagents aren't available.
+
+---
+
+## Research Guidance
+
+Your training data ages; the tooling landscape changes monthly. Before installing
+a dependency or scaffolding against a framework, if you can search the web, verify
+the current version, that the library is still maintained, and that the install
+command is right — don't work from memory alone. STACK.md decisions stand, but the
+versions and commands used to implement them should be current.
+
+Always use today's actual date in SESSION.md and other outputs, not a guessed one.
 
 ---
 

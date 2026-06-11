@@ -45,8 +45,22 @@ Don't let the builder choose what to show. Require the above.
 
 ### Step 2 — Run the audit
 
-Use a different model than the one that built it. If that's not possible, use a
-fresh session with no prior context from the build.
+The auditor must have no shared reasoning history with the build. Three ways to
+get that, in order of preference:
+
+**Option A — Fresh subagent (preferred when available):** If your tool supports
+subagents (Claude Code's Task/Agent tool, for example), spawn one with ONLY the
+audit prompt below — no conversation history. The subagent reads the artifacts
+cold, which is the whole point. No copy-pasting required. Tell the user you're
+doing this.
+
+**Option B — Different model:** Paste the prompt into a different AI than the one
+that built it. Strongest version of the audit — fully different reasoning.
+
+**Option C — Fresh session:** Start a new conversation with the same model. No
+prior context. Paste the prompt cold.
+
+Offer the user the choice: automatic (Option A) or manual (B/C).
 
 Prompt:
 

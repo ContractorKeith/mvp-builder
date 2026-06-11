@@ -5,8 +5,8 @@
 /TASKS.md
 /CONTEXT.md
 
-# Local tool settings
-.claude/
+# Local tool settings (committed: .claude/commands/ — local-only settings stay ignored)
+.claude/settings.local.json
 
 # Session state — commit this if you want build history
 # outputs/SESSION.md

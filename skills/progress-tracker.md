@@ -82,7 +82,7 @@ Before closing:
 
 ## Start-of-session routine
 
-At `/init` or session open:
+At `/build` or session open:
 1. Read SESSION.md if it exists
 2. Read TASKS.md
 3. Report: **"Last session: [date]. [X of N] tasks done. Picking up with: [next task]."**
