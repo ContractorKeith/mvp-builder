@@ -1,9 +1,5 @@
-# MVP Builder
+# MVP Builder instructions for non-Claude agents (Codex, Gemini, Grok, etc.)
 
-Build-mode orchestrator — the second half of the `project-planner` workflow. It takes a
-planning handoff (PRD.md, STACK.md, TASKS.md from `project-planner/outputs/`) and builds the
-project: writes code, runs commands, tracks progress. It does not re-plan; ambiguity gets
-flagged, not silently re-scoped.
+**All project instructions live in [CLAUDE.md](CLAUDE.md). Read that file in full and follow it** — including the core instructions it points to in `skills/orchestrator.md`. Where it says "Claude", read it as "you" (the agent working in this repo).
 
-Read the core instructions in `skills/orchestrator.md` and follow them exactly.
-(`CLAUDE.md` and `GEMINI.md` are pointers to the same file — keep all three in sync.)
+Do not maintain a separate copy of the instructions here. CLAUDE.md is the single source of truth; parallel copies drift out of sync.
